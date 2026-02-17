@@ -57,8 +57,12 @@ export function useElection() {
   /* 
    * Supabase Migration: Sync & Actions 
    */
+  const API_URL = window.location.hostname === 'localhost' 
+    ? 'http://127.0.0.1:5000' 
+    : `http://${window.location.hostname}:5000`;
+
   const refreshDb = () => {
-    fetch('http://127.0.0.1:5000/api/get-db')
+    fetch(`${API_URL}/api/get-db`)
       .then(res => res.json())
       .then(data => {
         if (data && !data.error) setDb(data);
@@ -71,7 +75,7 @@ export function useElection() {
 
   // Actions
   const registerUser = async (user: Partial<User>) => {
-    const res = await fetch('http://127.0.0.1:5000/api/register-voter', {
+    const res = await fetch(`${API_URL}/api/register-voter`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(user)
     });
     const data = await res.json();
@@ -81,7 +85,7 @@ export function useElection() {
   };
 
   const addParty = async (party: Partial<Party>) => {
-    const res = await fetch('http://127.0.0.1:5000/api/add-party', {
+    const res = await fetch(`${API_URL}/api/add-party`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(party)
     });
     const data = await res.json();
@@ -91,7 +95,7 @@ export function useElection() {
   };
 
   const castVote = async (vote: any) => {
-    const res = await fetch('http://127.0.0.1:5000/api/cast-vote', {
+    const res = await fetch(`${API_URL}/api/cast-vote`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(vote)
     });
     const data = await res.json();
@@ -101,7 +105,7 @@ export function useElection() {
   }
 
   const updateSettings = async (settings: any) => {
-    await fetch('http://127.0.0.1:5000/api/update-settings', {
+    await fetch(`${API_URL}/api/update-settings`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(settings)
     });
     refreshDb();

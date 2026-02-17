@@ -1,0 +1,56 @@
+╔════════════════════════════════════════════════════════════╗
+║         SUPABASE QUICK SETUP - 5 MINUTES                   ║
+╚════════════════════════════════════════════════════════════╝
+
+┌─ STEP 1: CREATE PROJECT ────────────────────────────────────┐
+│ 1. Go to: https://supabase.com                              │
+│ 2. Sign up / Login                                          │
+│ 3. Click "New Project"                                      │
+│ 4. Name: tamil-nadu-election                                │
+│ 5. Wait 2 minutes                                           │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ STEP 2: GET CREDENTIALS ───────────────────────────────────┐
+│ 1. Settings → API                                           │
+│ 2. Copy "Project URL"                                       │
+│ 3. Copy "anon public" key                                   │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ STEP 3: UPDATE .ENV ───────────────────────────────────────┐
+│ Edit: backend\.env                                          │
+│                                                             │
+│ SUPABASE_URL=https://xxxxx.supabase.co                     │
+│ SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...       │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ STEP 4: CREATE TABLES ─────────────────────────────────────┐
+│ 1. Go to: SQL Editor (left sidebar)                        │
+│ 2. Click "New query"                                        │
+│ 3. Copy ALL from: supabase-setup.sql                       │
+│ 4. Paste and click "Run"                                    │
+│ 5. Should see: "Success. No rows returned"                  │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ STEP 5: VERIFY ────────────────────────────────────────────┐
+│ Go to: Table Editor                                         │
+│ Should see:                                                 │
+│   ✓ users (1 row - admin)                                  │
+│   ✓ parties (3 rows - DMK, AIADMK, TVK)                    │
+│   ✓ votes (0 rows - empty)                                 │
+│   ✓ settings (1 row - config)                              │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ STEP 6: TEST ──────────────────────────────────────────────┐
+│ 1. Run: start-system.bat                                    │
+│ 2. Open: http://localhost:5000/api/get-db                  │
+│ 3. Should see JSON with data                                │
+└─────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════╗
+║  DEFAULT LOGIN                                             ║
+║  Username: admin                                           ║
+║  Password: admin123                                        ║
+║  (Change after first login!)                               ║
+╚════════════════════════════════════════════════════════════╝
+
+Need help? Check: SUPABASE_SETUP_GUIDE.md

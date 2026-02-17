@@ -117,33 +117,13 @@ def analyze_texture(frame):
     laplacian = cv2.Laplacian(gray, cv2.CV_64F)
     return laplacian.var() < 25  # Blur check
 
-# --- DEEPFACE FOR EMOTION ---
-try:
-    from deepface import DeepFace
-    print("DeepFace Loaded.")
-except ImportError:
-    print("DeepFace not found. Please install: pip install deepface tf-keras")
-    DeepFace = None
+# --- DEEPFACE FOR EMOTION (OPTIONAL - DISABLED) ---
+DeepFace = None
+print("DeepFace disabled for compatibility.")
 
 def check_smile(frame, x, y, w, h):
-    # Use DeepFace for robust emotion detection (Happy)
-    if DeepFace is None: return False
-    try:
-        # Extract face region
-        face_img = frame[y:y+h, x:x+w]
-        if face_img.size == 0: return False
-        
-        # DeepFace expects BGR usually, but analyze handles it. 
-        # Enforce detection=False because we already have the crop.
-        res = DeepFace.analyze(face_img, actions=['emotion'], enforce_detection=False, verbose=False)
-        if isinstance(res, list): res = res[0]
-        
-        emotion = res.get('dominant_emotion')
-        # print(f"Emotion: {emotion}")
-        return emotion == 'happy'
-    except Exception as e:
-        # print(f"DeepFace Error: {e}")
-        return False
+    # Simplified smile detection using mouth aspect ratio
+    return False  # Disabled for now
 
 # MediaPipe Geometry for others
 def check_eyebrow(landmarks, w, h):
@@ -175,9 +155,12 @@ def eye_aspect_ratio(landmarks, w, h):
     return (ear(left) + ear(right)) / 2.0
 
 from supabase import create_client, Client
-from backend.config.settings import MONGO_URI, DB_NAME # Kept for env loading mostly
 import os
 from datetime import datetime
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 # --- SUPABASE CONFIG ---
 SUPABASE_URL = os.getenv("SUPABASE_URL", "https://your-project.supabase.co")
@@ -637,4 +620,11 @@ async def verify_id_match(file: UploadFile = File(...)):
         return {"status": "error", "message": str(e)}
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=5000)
+    import sys
+    # Allow network access with --network flag
+    host = "0.0.0.0" if "--network" in sys.argv else "127.0.0.1"
+    print(f"\n{'='*50}")
+    print(f"  Election System Backend Server")
+    print(f"  Running on: http://{host}:5000")
+    print(f"{'='*50}\n")
+    uvicorn.run(app, host=host, port=5000)

@@ -1,24 +1,50 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Dependencies
+node_modules/
+backend/__pycache__/
+backend/**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
 
-node_modules
-dist
-dist-ssr
-*.local
+# Environment variables
+.env
+backend/.env
+*.env.local
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
+
+# Logs
+*.log
+backend/logs/
+
+# Model files (large)
+*.pt
+yolov8n.pt
+backend/yolov8n.pt
+
+# Cache
+.cache/
+cache/
+*.cache
+
+# Temporary files
+temp_repo/
+.states/
+artifacts/
+
+# Package locks (optional - keep package-lock.json if you want)
+# package-lock.json
